@@ -17,14 +17,16 @@
 <body>
 
 <h1>AI Čuvar memorije: politika privatnosti</h1>
-<p class="meta">Chrome ekstenzija "AI Čuvar memorije". Važi od 29. 11. 2026. <a href="#en">English version below</a>.</p>
+<p class="meta">Chrome ekstenzija "AI Čuvar memorije". Verzija 0.4.4. Važi od 19. 12. 2026. <a href="#en">English version below</a>.</p>
 
 <h2>Šta ekstenzija radi</h2>
 <p>Ekstenzija čita tvoje razgovore i projekte (opis, instrukcije i dokumente projekta) sa claude.ai i chatgpt.com, i razgovore i lične Gemove sa gemini.google.com, u tvom pregledaču, dok si prijavljen na taj sajt, i šalje ih isključivo aplikaciji AI Čuvar memorije na istom računaru, na adresu <code>http://127.0.0.1:3210</code>. Ta adresa je tvoj računar: podaci ne izlaze iz njega.</p>
+<p>Uz razgovore idu i podaci koje sajt daje uz njih: naslovi, datumi, model, nazivi priloženih fajlova i, kada ga sajt daje, tekst priloženih fajlova i dokumenata projekta. Sa claude.ai idu i nazivi i oznake tvojih claude.ai organizacija (naloga) i broj razgovora u svakoj, da aplikacija može pokazati da li je sve sačuvano.</p>
+<p>Ekstenzija čita podatke kada klikneš Sinhronizuj i automatski svakih 30 minuta, i to samo sa sajta čiji je tab otvoren. Otvoreni razgovor na claude.ai čuva nekoliko sekundi poslije svake promjene.</p>
 
 <h2>Šta ekstenzija ne radi</h2>
 <ul>
-  <li>Ne šalje ništa na internet, ni nama (razvojnom timu), ni bilo kome drugom.</li>
+  <li>Ne šalje tvoje podatke na internet, ni nama (razvojnom timu), ni bilo kome drugom. Na internet idu samo zahtjevi za čitanje prema claude.ai, chatgpt.com i gemini.google.com, isti kakve šalje i sama stranica, uz tvoju prijavu u pregledaču.</li>
   <li>Ne čita kolačiće ni lozinke. Prijavu na sajt koristi sam pregledač, ekstenzija je ne vidi i ne čuva.</li>
   <li>chatgpt.com i gemini.google.com svojoj stranici daju privremeni pristupni token. Ekstenzija ga koristi samo u memoriji otvorenog taba tog sajta, za čitanje tvojih razgovora; nikad ga ne čuva, ne upisuje u log i ne šalje dalje, ni aplikaciji.</li>
   <li>Nema analitike, praćenja ni reklama.</li>
@@ -33,7 +35,7 @@
 </ul>
 
 <h2>Šta ekstenzija čuva u pregledaču</h2>
-<p>U <code>chrome.storage.local</code>, samo na tvom računaru: ključ za uparivanje sa aplikacijom i stanje sinhronizacije (vrijeme posljednje sinhronizacije, napredak i posljednja greška). Sami razgovori se čuvaju u aplikaciji AI Čuvar memorije na tvom računaru, ne u ekstenziji.</p>
+<p>U <code>chrome.storage.local</code>, samo na tvom računaru: ključ za uparivanje sa aplikacijom; stanje sinhronizacije (napredak, naslov razgovora koji se upravo čuva dok sinhronizacija traje, posljednja greška sa opisom greške sajta); ishod posljednje sinhronizacije po izvoru (brojevi i nazivi claude.ai organizacija koje ekstenzija nije uspjela da pročita); vrijeme posljednje uspješne sinhronizacije po sajtu; oznake dokle je sinhronizacija stigla (vrijeme posljednje izmjene, po izvoru ili po claude.ai organizaciji) i liste oznaka razgovora koje treba ponovo pokušati; oznaku i vrijeme izmjene otvorenog claude.ai razgovora. Sami razgovori se čuvaju u aplikaciji AI Čuvar memorije na tvom računaru, ne u ekstenziji.</p>
 
 <h2>Brisanje podataka</h2>
 <p>Ukloni ekstenziju (chrome://extensions, "Remove") i Chrome briše sve što je ekstenzija čuvala. Ključ uparivanja možeš opozvati i u aplikaciji, na ekranu Izvori. Razgovore sačuvane u aplikaciji kontrolišeš ti, u aplikaciji na svom računaru.</p>
@@ -42,19 +44,21 @@
 <p>AI Čuvar memorije je nezavisan proizvod. Nije proizvod kompanija Anthropic, OpenAI ni Google i nije povezan sa njima. claude.ai, chatgpt.com i gemini.google.com nisu naši domeni; ekstenzija samo čita stranicu koju si već otvorio.</p>
 
 <h2>Kontakt</h2>
-<p>Pitanja o privatnosti: <a href="mailto:KONTAKT_EMAIL">KONTAKT_EMAIL</a></p>
+<p>Pitanja o privatnosti: <a href="mailto:vladimir.sukara@aib.consulting">vladimir.sukara@aib.consulting</a></p>
 
 <hr>
 
 <h1 id="en">AI Čuvar memorije: Privacy policy</h1>
-<p class="meta">Chrome extension "AI Čuvar memorije" (AI Memory Keeper). Effective November 29, 2026.</p>
+<p class="meta">Chrome extension "AI Čuvar memorije" (AI Memory Keeper). Version 0.4.4. Effective December 19, 2026.</p>
 
 <h2>What the extension does</h2>
 <p>The extension reads your conversations and projects (description, instructions and project documents) from claude.ai and chatgpt.com, and your conversations and personal Gems from gemini.google.com, in your browser, while you are signed in to that site, and sends them only to the AI Čuvar memorije desktop app on the same computer, at <code>http://127.0.0.1:3210</code>. That address is your own computer: the data never leaves it.</p>
+<p>Together with the conversations it sends the data the site provides with them: titles, dates, model, names of attached files and, when the site provides it, the text of attached files and project documents. From claude.ai it also sends the names and IDs of your claude.ai organizations (accounts) and the number of conversations in each, so the app can show whether everything is saved.</p>
+<p>The extension reads data when you click Sinhronizuj (Sync) and automatically every 30 minutes, and only from a site whose tab is open. It saves the open claude.ai conversation a few seconds after each change.</p>
 
 <h2>What the extension does not do</h2>
 <ul>
-  <li>It does not send anything to the internet, not to us (the developers) and not to anyone else.</li>
+  <li>It does not send your data to the internet, not to us (the developers) and not to anyone else. The only requests to the internet are read requests to claude.ai, chatgpt.com and gemini.google.com, the same kind the page itself makes, using your sign-in in the browser.</li>
   <li>It does not read cookies or passwords. Your session is used by the browser itself; the extension never sees or stores it.</li>
   <li>chatgpt.com and gemini.google.com give their own page a short-lived access token. The extension uses it only in the memory of that site's open tab, to read your conversations; it never stores it, never logs it and never sends it anywhere, not even to the app.</li>
   <li>No analytics, no tracking, no ads.</li>
@@ -63,7 +67,7 @@
 </ul>
 
 <h2>What the extension stores in the browser</h2>
-<p>In <code>chrome.storage.local</code>, on your computer only: the pairing key for the desktop app and the sync state (time of the last sync, progress and the last error). The conversations themselves are stored in the AI Čuvar memorije app on your computer, not in the extension.</p>
+<p>In <code>chrome.storage.local</code>, on your computer only: the pairing key for the desktop app; the sync state (progress, the title of the conversation being saved while a sync runs, the last error with the site's error description); the result of the last sync per source (counts and the names of claude.ai organizations the extension could not read); the time of the last successful sync per site; sync markers (time of the last change, per source or per claude.ai organization) and lists of conversation IDs to retry; the ID and last-change time of the open claude.ai conversation. The conversations themselves are stored in the AI Čuvar memorije app on your computer, not in the extension.</p>
 
 <h2>Deleting data</h2>
 <p>Remove the extension (chrome://extensions, "Remove") and Chrome deletes everything the extension stored. You can also revoke the pairing key in the app, on the Izvori (Sources) screen. Conversations saved in the app are under your control, in the app on your computer.</p>
@@ -72,7 +76,7 @@
 <p>AI Čuvar memorije is an independent product. It is not made by, endorsed by or affiliated with Anthropic, OpenAI or Google. claude.ai, chatgpt.com and gemini.google.com are not our domains; the extension only reads the page you have already opened.</p>
 
 <h2>Contact</h2>
-<p>Privacy questions: <a href="mailto:KONTAKT_EMAIL">KONTAKT_EMAIL</a></p>
+<p>Privacy questions: <a href="mailto:vladimir.sukara@aib.consulting">vladimir.sukara@aib.consulting</a></p>
 
 </body>
 </html>
